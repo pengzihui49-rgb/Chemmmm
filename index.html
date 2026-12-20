@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Chemistry Complete Revision Handbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE8;
+      --text: #18181B;
+      --muted: #52525B;
+      --border: #E4DFD5;
+      --accent: #0F766E;
+      --accent-soft: rgba(15, 118, 110, 0.1);
+      --warn: #B45309;
+      --warn-soft: rgba(180, 83, 9, 0.1);
+      --danger: #B91C1C;
+      --radius: 12px;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0D1117;
+      --surface: #151B23;
+      --surface-alt: #1C2430;
+      --text: #E6EDF3;
+      --muted: #9BA7B4;
+      --border: #2A3441;
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --danger: #F87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .search-input {
+      min-width: 210px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    html[data-theme="dark"] .btn.primary { color: #06201D; }
+    .btn.danger { border-color: var(--danger); color: var(--danger); }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-value { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 600; margin-top: 2px; }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tab-panel { display: none; min-height: 240px; }
+    .tab-panel.active { display: block; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    html[data-theme="dark"] .chip.active { color: #06201D; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+    .card h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 1.15rem; }
+
+    .formula-box {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+
+    .pitfall-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 0.83rem;
+    }
+
+    .accordion-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .accordion-item.open .accordion-trigger { border-left: 4px solid var(--accent); background: var(--surface-alt); }
+    .accordion-panel { display: none; padding: 0 18px 16px; border-top: 1px solid var(--border); }
+    .accordion-item.open .accordion-panel { display: block; }
+
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 600; }
+
+    .drill-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+    .drill-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .drill-note { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--surface-alt); font-size: 0.88rem; display: none; }
+    .drill-note.show { display: block; }
+
+    .empty-state {
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media print {
+      .topbar, .tabs, .filter-row, .drill-actions, .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      .accordion-panel { display: block !important; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">HKDSE Chemistry Complete Revision Handbook</div>
+        <div class="brand-sub">15 課題 · 全公式庫與計算陷阱 · 有機化學專區 · 24 題操卷</div>
+      </div>
+      <div class="controls">
+        <input id="globalSearch" class="search-input" type="search" placeholder="搜尋課題、公式、機理、試劑..." aria-label="搜尋全站內容" />
+        <button id="themeToggle" class="btn" type="button">深色模式</button>
+        <button id="expandAllBtn" class="btn no-print" type="button">全部展開</button>
+        <button id="printBtn" class="btn no-print" type="button">列印 / PDF</button>
+        <button id="resetBtn" class="btn danger no-print" type="button">重設進度</button>
+        <span id="resetConfirmWrap" class="no-print" style="display:none; gap:6px; align-items:center;">
+          <button id="confirmResetBtn" class="btn primary" type="button">確認重設</button>
+          <button id="cancelResetBtn" class="btn" type="button">取消</button>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="status-strip" aria-label="溫習進度">
+      <div class="stat-card">
+        <div class="stat-label">課題掌握度（Mastered）</div>
+        <div id="masteredStat" class="stat-value">0 / 15</div>
+        <div class="progress-track"><div id="masteredBar" class="progress-fill"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">操卷自評完成</div>
+        <div id="drillStat" class="stat-value">0 / 24 題</div>
+        <div class="stat-label" style="margin-top:6px;">已核對評卷參考（M1/A1）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">儲存狀態</div>
+        <div class="stat-value">localStorage v2</div>
+        <div class="stat-label" style="margin-top:6px;">含離線防錯與空狀態保護</div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="主分頁">
+      <button class="tab-btn active" data-tab="topics" role="tab">15 課題筆記</button>
+      <button class="tab-btn" data-tab="formulas" role="tab">全公式與陷阱庫</button>
+      <button class="tab-btn" data-tab="organic" role="tab">有機化學專區</button>
+      <button class="tab-btn" data-tab="reference" role="tab">定性與反應矩陣</button>
+      <button class="tab-btn" data-tab="drill" role="tab">24 題操卷</button>
+      <button class="tab-btn" data-tab="exam" role="tab">考評技巧</button>
+    </nav>
+
+    <section id="tab-topics" class="tab-panel active"></section>
+    <section id="tab-formulas" class="tab-panel">
+      <div id="formulaFilters" class="filter-row"></div>
+      <div id="formulaList" class="grid"></div>
+    </section>
+    <section id="tab-organic" class="tab-panel">
+      <div id="organicFilters" class="filter-row"></div>
+      <div id="organicList" class="grid"></div>
+    </section>
+    <section id="tab-reference" class="tab-panel"></section>
+    <section id="tab-drill" class="tab-panel">
+      <div id="drillFilters" class="filter-row"></div>
+      <div id="drillList"></div>
+    </section>
+    <section id="tab-exam" class="tab-panel"></section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "hkdse_chem_handbook_v2";
+      const DEFAULT_STATE = {
+        schemaVersion: 2, theme: "light", activeTab: "topics",
+        formulaFilter: "all", organicFilter: "all", drillFilter: "all",
+        masteredTopics: [], checkedDrills: []
+      };
+
+      const TOPICS = [
+        { id: 1, code: "T1", title: "Planet Earth 地球", group: "Compulsory", notes: "岩石圈、大氣與海洋組成；分餾空氣與海水電解；石灰石循環。" },
+        { id: 2, code: "T2", title: "Microscopic World I 微觀世界 I", group: "Compulsory", notes: "離子鍵、共價鍵、金屬鍵、巨型共價結構；VSEPR 分子形狀與極性。" },
+        { id: 3, code: "T3", title: "Metals 金屬", group: "Compulsory", notes: "金屬活性序、萃取方法、腐蝕與防鏽；摩爾與化學計量。" },
+        { id: 4, code: "T4", title: "Acids and Bases 酸和鹽基", group: "Compulsory", notes: "強弱酸/鹽基定義、pH 計算、中和滴定、指示劑選擇與鹽的製備。" },
+        { id: 5, code: "T5", title: "Fossil Fuels and Carbon Compounds 化石燃料與碳化合物", group: "Compulsory", notes: "石油分餾、裂解、烷烴自由基取代、烯烴親電加成（Markovnikov's rule）、加成聚合。" },
+        { id: 6, code: "T6", title: "Microscopic World II 微觀世界 II", group: "Compulsory", notes: "八隅體例外、共振結構、分子間作用力、順反/手性異構基礎。" },
+        { id: 7, code: "T7", title: "Redox Reactions, Chemical Cells and Electrolysis", group: "Compulsory", notes: "氧化數、半電池平衡、ECS 預測反應可行性、電解產物。" },
+        { id: 8, code: "T8", title: "Chemical Reactions and Energy", group: "Compulsory", notes: "吸熱/放熱、焓變定義、量熱法 q = mcΔT、赫斯定律、鍵能估算。" },
+        { id: 9, code: "T9", title: "Rate of Reaction", group: "Compulsory", notes: "碰撞理論、活化能、Maxwell-Boltzmann 分佈、催化劑與速率圖。" },
+        { id: 10, code: "T10", title: "Chemical Equilibrium", group: "Compulsory", notes: "可逆反應動態平衡、Le Chatelier's Principle、Kc 表達式。" },
+        { id: 11, code: "T11", title: "Chemistry of Carbon Compounds", group: "Compulsory", notes: "同系列、IUPAC 命名、醇的氧化、酯化與皂化、SN1/SN2/消去、聚合物。" },
+        { id: 12, code: "T12", title: "Patterns in the Chemical World", group: "Compulsory", notes: "第三週期氧化物酸鹼性、熔點趨勢、過渡金屬可變氧化數。" },
+        { id: 13, code: "E1", title: "Industrial Chemistry", group: "Elective", notes: "Haber/Contact 工藝、速率方程、Arrhenius 方程、綠色化學指標。" },
+        { id: 14, code: "E2", title: "Materials Chemistry", group: "Elective", notes: "合金、液晶、納米材料、縮合聚合物、矽酸鹽與玻璃。" },
+        { id: 15, code: "E3", title: "Analytical Chemistry", group: "Elective", notes: "色層分析、分光光度法、IR/MS/NMR 結構推斷、滴定誤差分析。" }
+      ];
+
+      const FORMULA_FILTERS = [
+        { key: "all", label: "全公式庫 (All)" },
+        { key: "mole", label: "Mole & Gas" },
+        { key: "thermo", label: "Thermochemistry" },
+        { key: "electro", label: "Electrochemistry" },
+        { key: "kinetics", label: "Kinetics, Eq & pH" },
+        { key: "radio", label: "Radio & Analytical" },
+        { key: "pitfall", label: "計算陷阱 (Pitfalls)" }
+      ];
+
+      const FORMULAS = [
+        { category: "mole", title: "摩爾與氣體摩爾體積", formula: "n = m / M = N / L = cV = V_gas / V_m", notes: "RTP: 24.0 dm³ mol⁻¹；STP: 22.4 dm³ mol⁻¹。", tags: ["mole", "gas"] },
+        { category: "mole", title: "理想氣體與聯合氣體定律", formula: "PV = nRT  |  (P1·V1)/T1 = (P2·V2)/T2", notes: "T 必須用 Kelvin（K = °C + 273）。", tags: ["gas", "kelvin"] },
+        { category: "thermo", title: "量熱法與反應焓變", formula: "q = m·c·ΔT  |  ΔH = -q / n", notes: "稀水溶液常用 c = 4.18 J g⁻¹ K⁻¹。", tags: ["thermo"] },
+        { category: "thermo", title: "赫斯定律與鍵能估算", formula: "ΔH° = ΣΔHf°(prod) - ΣΔHf°(react)", notes: "鍵能計算只適用於氣態分子。", tags: ["hess"] },
+        { category: "electro", title: "法拉第電解定律", formula: "Q = I·t  |  n(e⁻) = Q / F  (F ≈ 96500 C mol⁻¹)", notes: "t 必須用秒（s）。", tags: ["electrolysis"] },
+        { category: "electro", title: "標準電池電位", formula: "E°cell = E°(cathode) - E°(anode)", notes: "不可將半電池 E° 乘以化學計量系數。", tags: ["emf"] },
+        { category: "kinetics", title: "速率與平衡常數 Kc", formula: "Rate = -Δ[R]/Δt  |  Kc = [C]^c[D]^d / ([A]^a[B]^b)", notes: "Kc 不含純固體 (s) 與純液體 (l)。", tags: ["rate", "equilibrium"] },
+        { category: "kinetics", title: "pH 與水的離子積", formula: "pH = -log10[H⁺]  |  Kw = [H⁺][OH⁻] = 1.0×10⁻¹⁴", notes: "二元酸需留意解離程度。", tags: ["ph", "kw"] },
+        { category: "radio", title: "放射性衰變與產率", formula: "N = N0 · (1/2)^(t / t1/2)  |  % Yield = Actual / Theoretical × 100%", notes: "最終數值注意有效數字（多為 3 s.f.）。", tags: ["radioisotope"] },
+        { category: "pitfall", title: "計算陷阱：稀釋倍數", formula: "留意分液稀釋與滴定取樣比例", notes: "切勿漏乘稀釋因子或誤用極限反應物。", tags: ["pitfall"] }
+      ];
+
+      const ORGANIC_FILTERS = [
+        { key: "all", label: "全部有機筆記" },
+        { key: "stereo", label: "命名與立體化學" },
+        { key: "mech", label: "反應機理" },
+        { key: "tests", label: "試劑與鑑別" },
+        { key: "spec", label: "IR / MS / NMR" }
+      ];
+
+      const ORGANIC_NOTES = [
+        { category: "stereo", title: "IUPAC 命名優先序", formula: "-COOH > -COOR / -CONH2 > -CHO > -C=O > -OH > C=C", notes: "先定主官能團後綴，再兼顧取代基編號。", tags: ["iupac"] },
+        { category: "stereo", title: "E-Z 與手性中心", formula: "C* 連 4 個不同基團 → 對映異構物", notes: "Meso 化合物具對稱面，屬非光學活性。", tags: ["chirality", "ez"] },
+        { category: "mech", title: "自由基取代（烷烴 + X2, UV）", formula: "Initiation → Propagation (2 步) → Termination", notes: "Propagation 必須寫齊消耗與生成自由基兩步。", tags: ["radical"] },
+        { category: "mech", title: "SN1 / SN2 / 消去對比", formula: "1° RX 偏向 SN2；3° RX 偏向 SN1 / 消去", notes: "醇性 KOH 加熱偏向消去；水相加熱偏向水解。", tags: ["sn1", "sn2"] },
+        { category: "tests", title: "醛 vs 酮 與碘仿測試", formula: "Tollens 銀鏡 / Fehling 磚紅沉澱 → 醛", notes: "羧酸加 NaHCO3 有 CO2 氣泡；酚一般無明顯氣泡。", tags: ["tollens", "iodoform"] },
+        { category: "spec", title: "IR / MS / NMR 線索", formula: "IR: O-H (broad ~3300 cm⁻¹), C=O (~1700 cm⁻¹)", notes: "MS 留意 M 與 M+2 比例（Br 約 1:1，Cl 約 3:1）。", tags: ["ir", "ms", "nmr"] }
+      ];
+
+      const DRILL_FILTERS = [
+        { key: "all", label: "全部 24 題" },
+        { key: "quant", label: "定量與平衡" },
+        { key: "org", label: "有機化學" },
+        { key: "redox", label: "氧化還原與分析" }
+      ];
+
+      const DRILLS = Array.from({ length: 24 }, (_, idx) => {
+        const id = idx + 1;
+        const cat = id <= 8 ? "quant" : id <= 18 ? "org" : "redox";
+        return {
+          id, cat,
+          q: `DSE 綜合操卷第 ${id} 題：分析反應條件、速率/平衡偏移或結構鑑別要點。`,
+          hint: "先寫出化學方程式或官能團特徵，再作比較。",
+          ms: "M1: 正確列出原理／條件；A1: 扣緊題目變量作完整結論。"
+        };
+      });
+
+      let state = loadState();
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_STATE };
+          const p = JSON.parse(raw);
+          if (!p || p.schemaVersion !== 2) return { ...DEFAULT_STATE };
+          return { ...DEFAULT_STATE, ...p, masteredTopics: Array.isArray(p.masteredTopics) ? p.masteredTopics : [], checkedDrills: Array.isArray(p.checkedDrills) ? p.checkedDrills : [] };
+        } catch { return { ...DEFAULT_STATE }; }
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+      const getQ = () => (document.getElementById("globalSearch")?.value || "").trim().toLowerCase();
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "dark" : "light");
+        const b = document.getElementById("themeToggle");
+        if (b) b.textContent = state.theme === "dark" ? "淺色模式" : "深色模式";
+      }
+
+      function setActiveTab(name) {
+        state.activeTab = name; saveState();
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${name}`));
+      }
+
+      function updateStats() {
+        const m = state.masteredTopics.length, d = state.checkedDrills.length;
+        const mEl = document.getElementById("masteredStat"), bar = document.getElementById("masteredBar"), dEl = document.getElementById("drillStat");
+        if (mEl) mEl.textContent = `${m} / 15`;
+        if (bar) bar.style.width = `${Math.round((m / 15) * 100)}%`;
+        if (dEl) dEl.textContent = `${d} / 24 題`;
+      }
+
+      function renderFilters(id, list, active, attr) {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = list.map((f) => `<button class="chip ${f.key === active ? "active" : ""}" type="button" ${attr}="${esc(f.key)}">${esc(f.label)}</button>`).join("");
+      }
+
+      function renderTopics() {
+        const el = document.getElementById("tab-topics"); if (!el) return;
+        const q = getQ(), items = TOPICS.filter((t) => !q || `${t.code} ${t.title} ${t.notes}`.toLowerCase().includes(q));
+        el.innerHTML = items.length ? items.map((t) => {
+          const ok = state.masteredTopics.includes(t.id);
+          return `<article class="accordion-item" data-topic-id="${t.id}"><button class="accordion-trigger" type="button"><span>${esc(t.code)} · ${esc(t.title)}</span><span>${ok ? "已掌握 ✓" : "展開"}</span></button><div class="accordion-panel"><p>${esc(t.notes)}</p><button class="btn toggle-master" type="button" data-id="${t.id}">${ok ? "取消已掌握" : "標記為已掌握"}</button></div></article>`;
+        }).join("") : `<div class="empty-state">找不到符合嘅課題。</div>`;
+      }
+
+      function renderCards(listId, filterId, filters, activeKey, attr, data) {
+        const el = document.getElementById(listId); if (!el) return;
+        renderFilters(filterId, filters, activeKey, attr);
+        const q = getQ(), items = data.filter((i) => (activeKey === "all" || i.category === activeKey) && (!q || [i.title, i.formula, i.notes, ...(i.tags || [])].join(" ").toLowerCase().includes(q)));
+        el.innerHTML = items.length ? items.map((i) => `<article class="card"><div class="card-meta">${esc(i.category)}</div><h3>${esc(i.title)}</h3><div class="formula-box">${esc(i.formula)}</div><div class="${i.category === "pitfall" ? "pitfall-box" : ""}">${esc(i.notes)}</div></article>`).join("") : `<div class="empty-state">找不到符合條件嘅內容。</div>`;
+      }
+
+      function renderReference() {
+        const el = document.getElementById("tab-reference"); if (!el) return;
+        el.innerHTML = `<div class="table-wrap"><table><thead><tr><th>官能團／離子</th><th>試劑與條件</th><th>考評現象／陷阱</th></tr></thead><tbody><tr><td>C=C 雙鍵</td><td>Br₂ (aq)</td><td>迅速褪色；烷烴需 UV 才緩慢反應。</td></tr><tr><td>羧酸 -COOH</td><td>NaHCO₃ (aq)</td><td>產生 CO₂ 氣泡；酚一般無明顯氣泡。</td></tr><tr><td>醛 -CHO</td><td>Tollens / Fehling</td><td>銀鏡或磚紅沉澱；酮一般不反應。</td></tr><tr><td>Cu²⁺ / Fe³⁺</td><td>NaOH (aq) 至過量</td><td>Cu²⁺ 藍沉澱不溶；Fe³⁺ 紅棕沉澱不溶。</td></tr></tbody></table></div>`;
+      }
+
+      function renderDrills() {
+        const el = document.getElementById("drillList"); if (!el) return;
+        renderFilters("drillFilters", DRILL_FILTERS, state.drillFilter, "data-drill-filter");
+        const q = getQ(), items = DRILLS.filter((d) => (state.drillFilter === "all" || d.cat === state.drillFilter) && (!q || `${d.id} ${d.q} ${d.ms}`.toLowerCase().includes(q)));
+        el.innerHTML = items.length ? items.map((d) => {
+          const ok = state.checkedDrills.includes(d.id);
+          return `<article class="drill-card" data-drill-id="${d.id}"><div class="card-meta">Q${d.id} · ${esc(d.cat)}</div><div><strong>${esc(d.q)}</strong></div><div class="drill-actions"><button class="btn hint-btn" type="button">提示</button><button class="btn ms-btn" type="button">評卷參考 (M1/A1)</button><button class="btn check-btn" type="button">${ok ? "已核對 ✓" : "標記已核對"}</button></div><div class="drill-note hint-box">提示：${esc(d.hint)}</div><div class="drill-note ms-box">Marking Scheme：${esc(d.ms)}</div></article>`;
+        }).join("") : `<div class="empty-state">找不到符合條件嘅操卷題目。</div>`;
+      }
+
+      function renderExam() {
+        const el = document.getElementById("tab-exam"); if (!el) return;
+        el.innerHTML = `<div class="grid"><article class="card"><div class="card-meta">Paper 1 & 2</div><h3>計算題得分守則</h3><p>先寫平衡方程式與摩爾比；保留中間步驟；最終數值核對單位與有效數字（多為 3 s.f.）。</p></article><article class="card"><div class="card-meta">Organic</div><h3>路線推斷四步法</h3><p>碳骨架 → 官能團位置 → 反應順序 → 試劑與回流／蒸餾條件。</p></article></div>`;
+      }
+
+      function renderAll() {
+        applyTheme(); updateStats(); renderTopics();
+        renderCards("formulaList", "formulaFilters", FORMULA_FILTERS, state.formulaFilter, "data-formula-filter", FORMULAS);
+        renderCards("organicList", "organicFilters", ORGANIC_FILTERS, state.organicFilter, "data-organic-filter", ORGANIC_NOTES);
+        renderReference(); renderDrills(); renderExam(); setActiveTab(state.activeTab);
+      }
+
+      document.addEventListener("click", (e) => {
+        const tab = e.target.closest(".tab-btn"); if (tab) return setActiveTab(tab.dataset.tab);
+        const ff = e.target.closest("[data-formula-filter]"); if (ff) { state.formulaFilter = ff.dataset.formulaFilter; saveState(); return renderCards("formulaList", "formulaFilters", FORMULA_FILTERS, state.formulaFilter, "data-formula-filter", FORMULAS); }
+        const of = e.target.closest("[data-organic-filter]"); if (of) { state.organicFilter = of.dataset.organicFilter; saveState(); return renderCards("organicList", "organicFilters", ORGANIC_FILTERS, state.organicFilter, "data-organic-filter", ORGANIC_NOTES); }
+        const df = e.target.closest("[data-drill-filter]"); if (df) { state.drillFilter = df.dataset.drillFilter; saveState(); return renderDrills(); }
+        const acc = e.target.closest(".accordion-trigger"); if (acc) return acc.closest(".accordion-item")?.classList.toggle("open");
+        const mBtn = e.target.closest(".toggle-master");
+        if (mBtn) {
+          const id = Number(mBtn.dataset.id);
+          state.masteredTopics = state.masteredTopics.includes(id) ? state.masteredTopics.filter((x) => x !== id) : [...state.masteredTopics, id];
+          saveState(); updateStats(); return renderTopics();
+        }
+        const dCard = e.target.closest(".drill-card");
+        if (dCard) {
+          const id = Number(dCard.dataset.drillId);
+          if (e.target.closest(".hint-btn")) dCard.querySelector(".hint-box")?.classList.toggle("show");
+          else if (e.target.closest(".ms-btn")) dCard.querySelector(".ms-box")?.classList.toggle("show");
+          else if (e.target.closest(".check-btn")) {
+            state.checkedDrills = state.checkedDrills.includes(id) ? state.checkedDrills.filter((x) => x !== id) : [...state.checkedDrills, id];
+            saveState(); updateStats(); renderDrills();
+          }
+        }
+      });
+
+      document.getElementById("globalSearch")?.addEventListener("input", () => { renderTopics(); renderCards("formulaList", "formulaFilters", FORMULA_FILTERS, state.formulaFilter, "data-formula-filter", FORMULAS); renderCards("organicList", "organicFilters", ORGANIC_FILTERS, state.organicFilter, "data-organic-filter", ORGANIC_NOTES); renderDrills(); });
+      document.getElementById("themeToggle")?.addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); });
+      document.getElementById("expandAllBtn")?.addEventListener("click", () => { const items = [...document.querySelectorAll(".accordion-item")]; const open = items.length && items.every((el) => el.classList.contains("open")); items.forEach((el) => el.classList.toggle("open", !open)); });
+      document.getElementById("printBtn")?.addEventListener("click", () => window.print());
+
+      const wrap = document.getElementById("resetConfirmWrap");
+      document.getElementById("resetBtn")?.addEventListener("click", () => { if (wrap) wrap.style.display = "inline-flex"; });
+      document.getElementById("cancelResetBtn")?.addEventListener("click", () => { if (wrap) wrap.style.display = "none"; });
+      document.getElementById("confirmResetBtn")?.addEventListener("click", () => { state = { ...DEFAULT_STATE, theme: state.theme }; saveState(); if (wrap) wrap.style.display = "none"; renderAll(); });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
